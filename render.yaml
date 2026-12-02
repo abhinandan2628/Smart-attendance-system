@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: smart-attendance-system
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////data/attendance.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEFAULT_TEACHER_NAME
+        value: Prof. Ananya Sharma
+      - key: DEFAULT_TEACHER_EMAIL
+        value: teacher@college.edu
+      - key: DEFAULT_TEACHER_PASSWORD
+        value: teachpass123
+      - key: FACE_RECOGNITION_MODE
+        value: opencv
+    disk:
+      name: attendance-sqlite-data
+      mountPath: /data
+      sizeGB: 1
